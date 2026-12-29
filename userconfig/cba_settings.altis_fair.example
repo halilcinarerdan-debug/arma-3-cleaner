@@ -1,0 +1,42 @@
+// FPS Cleaner - Altis, multiplayer, FAIR and CONSISTENT: everything is hidden by the SERVER, nothing locally.
+// Copy into <arma 3 server>/userconfig/cba_settings.sqf (replace the old FPSC_* lines).
+//
+// Server-side hiding (hideObjectGlobal) means players and bots see exactly the same world: same collision, same line of sight.
+// Only flat or thin objects are listed (pavements, signs, litter, wires, runway lights), nothing bots can take cover behind.
+// On Altis that is ~33k of 1.78 M objects (1.9 %), roughly 440 per 2000 m circle around a player (estimates from the scan).
+// The FPS gain is small. The big groups (bushes 781k, small stones 430k, mounds 124k) are NOT touched on purpose.
+//
+// Fairness warning for the CLIENT settings (every player decides them himself, they are NOT synchronised):
+//   FPSC_terrain_grid (grass), FPSC_geo_* (object / shadow distance), FPSC_env_*  -> keep them off or identical for everybody,
+//   otherwise one player sees (or is seen through) things another one does not.
+
+force FPSC_enabled = true;
+force FPSC_radius = 2000;               // server: around every player
+force FPSC_budget = 4;                  // ms per frame
+
+force FPSC_hide_enabled = true;
+force FPSC_hide_builtin = false;
+force FPSC_hide_file = false;
+force FPSC_hide_list = "*civ/pavements/,*signs_f/signt/,*signs_f/signs/,*signs_f/signc/,*mil/flags/,*runwaylights/,*columnwire,*garbage_square,*garbage_line,*garbagebags_,*tyre_f";
+force FPSC_hide_mission = false;
+force FPSC_local_builtin = false;       // no local hiding at all
+force FPSC_local_list = "";
+
+force FPSC_global_rate = 200;           // server: max object changes per second
+force FPSC_global_max = 50000;          // server: hard cap of globally hidden objects
+
+force FPSC_cluster_enabled = false;
+force FPSC_cluster_percent = 0;
+force FPSC_cluster_types = 5;
+force FPSC_cluster_cell = 30;
+force FPSC_cluster_min = 6;
+
+force FPSC_road_enabled = false;        // would remove roadside trees/walls = bot cover
+force FPSC_road_range = 10;
+force FPSC_road_types = 6;
+force FPSC_road_tracks = true;
+force FPSC_road_veh = true;
+force FPSC_road_vehRadius = 400;
+
+force FPSC_prot_mode = 0;
+force FPSC_prot_freeze = false;
