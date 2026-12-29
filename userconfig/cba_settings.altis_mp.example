@@ -1,0 +1,37 @@
+// FPS Cleaner - Altis, multiplayer with friends, long sessions (hybrid).
+// Copy into <arma 3 server>/userconfig/cba_settings.sqf (replace the old FPSC_* lines).
+// Everyone (server AND friends) needs the same FPS Cleaner PBO + CBA: the LOCAL list is applied by each player's own game.
+//
+// SERVER list  -> hideObjectGlobal, done by the server for everybody (also removes collision for AI/vehicles): mounds, small props, roadside
+// LOCAL list   -> hideObject, done by every player on his own PC: the heavy visual stuff (bushes, small stones), zero network traffic
+
+force FPSC_enabled = true;
+force FPSC_radius = 2000;               // server: around every player, client: around itself
+force FPSC_budget = 4;                  // ms per frame, keeps server FPS smooth
+
+force FPSC_hide_enabled = true;
+force FPSC_hide_builtin = true;         // built-in a3 decor props (server)
+force FPSC_hide_file = false;
+force FPSC_hide_list = "*walls/mound,*civ/constructions/,*items/vessels/,*furniture/,*civ/playground/";   // SERVER extras: earth mounds + props
+force FPSC_hide_mission = false;
+force FPSC_local_builtin = true;        // built-in heavy decor (grass, crops, stumps ...)
+force FPSC_local_list = "*plants_f/bush/,*plants_f/plant/,*rocks_f/water/,*sharpstone_,*bluntstone_,*_erosion,*stone_small,*stonesharp_small,*small_stone";   // LOCAL extras: bushes + small stones
+
+force FPSC_global_rate = 200;           // server: max object changes per second (sync protection)
+force FPSC_global_max = 80000;          // server: hard cap of globally hidden objects (JIP data), watch globalHidden / capped in FPSC_fnc_status
+
+force FPSC_cluster_enabled = false;     // no cluster thinning
+force FPSC_cluster_percent = 0;
+force FPSC_cluster_types = 5;
+force FPSC_cluster_cell = 30;
+force FPSC_cluster_min = 6;
+
+force FPSC_road_enabled = true;         // roadside clearing, server (global): AI vehicles do not get stuck
+force FPSC_road_range = 10;
+force FPSC_road_types = 6;              // trees, rocks, fences, walls (bushes are in the local list)
+force FPSC_road_tracks = true;
+force FPSC_road_veh = false;            // true = only around crewed land vehicles, fewer global changes
+force FPSC_road_vehRadius = 400;
+
+force FPSC_prot_mode = 0;
+force FPSC_prot_freeze = false;
