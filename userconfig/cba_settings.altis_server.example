@@ -1,5 +1,7 @@
 // FPS Cleaner - Altis, local test server (short sessions, shooting bots), everything cleaned by the SERVER.
 // Copy into <arma 3 server>/userconfig/cba_settings.sqf (replace the old FPSC_* lines).
+// WARNING: this profile hides bushes, small stones and the roadside on the SERVER, which also changes what the bots see and use
+// as cover. For a setup that leaves bot cover untouched use cba_settings.altis_mp.example.
 // Numbers are rough estimates from the Altis scan (1.78 M objects), not measurements.
 
 force FPSC_enabled = true;
